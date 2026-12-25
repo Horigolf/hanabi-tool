@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>新ハナビ 実践クイックリファレンス</title>
 <style>
   :root {
@@ -22,7 +22,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 84px;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
     line-height: 1.5;
   }
   header {
@@ -94,48 +94,6 @@
   .b-blue { background: rgba(77,166,255,0.18); color: #7cc0ff; border: 1px solid rgba(77,166,255,0.4); }
   .b-green { background: rgba(56,193,114,0.18); color: #6be09a; border: 1px solid rgba(56,193,114,0.4); }
 
-  .reel-row {
-    display: flex;
-    align-items: stretch;
-    gap: 10px;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--card-border);
-  }
-  .reel-row:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-  .reel {
-    width: 68px;
-    flex-shrink: 0;
-    background: #10131e;
-    border: 1px solid #353b54;
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .pos {
-    font-size: 10px;
-    text-align: center;
-    padding: 3px 2px;
-    border-bottom: 1px solid #23283b;
-    color: var(--sub);
-    min-height: 21px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-  }
-  .pos:last-child { border-bottom: none; }
-  .pos.out { background: #0a0c12; font-size: 9px; opacity: 0.9; }
-  .sym-7 { color: #ff5c5e; font-weight: 800; }
-  .sym-don { color: #5fb0ff; font-weight: 800; }
-  .sym-bar { color: #fff; background: #2c3140; }
-  .sym-che { color: #ff85a2; font-weight: 700; }
-  .desc { font-size: 13px; color: var(--text); flex: 1; }
-  .desc small { display: block; color: var(--sub); font-size: 12px; margin-top: 2px; }
-  .rule-list { margin: 0; padding-left: 18px; font-size: 13px; }
-  .rule-list li { margin-bottom: 6px; }
-  .rule-list li:last-child { margin-bottom: 0; }
   .memo-box {
     width: 100%;
     min-height: 150px;
@@ -144,7 +102,7 @@
     border: 1px solid var(--card-border);
     border-radius: 10px;
     padding: 12px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     resize: vertical;
   }
@@ -187,6 +145,27 @@
     height: 2px;
     background: var(--gold);
   }
+
+  header{padding:6px 14px}
+  .toggle-all{min-height:40px;font-size:14px}
+  .section-title{font-size:16px}
+  .card-title{font-size:18px}
+  .badge{font-size:13px}
+  nav button{font-size:14px;min-height:54px}
+  .card{padding:13px 14px}
+  .card-head{margin-bottom:4px}
+  p{margin:6px 0;color:#c5cde2;font-size:15px}
+  .aim{margin-bottom:10px}
+  .row{display:grid;grid-template-columns:4.8em 1fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #31364b;font-size:16px}
+  .row:last-child{padding-bottom:2px}
+  .pos{color:#cbd4ef;font-weight:600;font-size:15px}
+  .row small{display:block;color:#b4bfd8;font-size:14px;margin-top:3px}
+  .red{color:#ff888a}.blue{color:#84c7ff}b{color:#ffcf73}
+  .note{border-left:3px solid var(--gold);padding:3px 0 3px 10px;margin:10px 0 2px}
+  .memo-status{font-size:13px;color:#bac4de}
+  summary,a{display:block;padding:11px 4px;color:#abcbff;cursor:pointer}
+  summary{display:list-item}
+  @media(max-width:350px){.row{font-size:15px;grid-template-columns:4em 1fr}.pos,nav button{font-size:13px}.card{padding:12px 10px}}
 </style>
 </head>
 <body>
@@ -197,252 +176,97 @@
 </header>
 
 <main>
-  <!-- 遅れ変則 -->
-  <section class="section active" id="tab-delay">
-    <div class="section-title">遅れ時 変則押し・赤7狙い</div>
+<section class="section active" id="tab-delay"><div class="section-title">遅れたら、どこから押す？</div>
+<p class="aim">通常時の3枚掛け・遅れあり限定。消灯は最初に押したリールで見る。</p><div class="card">
+<div class="card-head"><div class="card-title">右からドン</div><span class="badge b-blue">逆押し</span></div>
+<p class="aim">右の枠上〜上段にドンを狙う。</p>
+<div class="row"><span class="pos">枠上ドン</span><div><b class="red">赤7 BIG 1確</b><small>枠内にドンが見えないのが見どころ。</small></div></div>
+<div class="row"><span class="pos">上段ドン</span><div>消灯なし → <b>BIG 1確</b><small>消灯ありでもチェリーB or BIG。</small></div></div>
+<div class="row"><span class="pos">下段ドン</span><div>消灯あり → <b>ボーナス1確</b><small>消灯なしでもチェリーA or ボーナス。</small></div></div>
+<p class="note">上段に止まったら、次は中にもドン。上段にテンパイすればドンBIGの2確。</p></div>
+<div class="card">
+<div class="card-head"><div class="card-title">右から赤7</div><span class="badge b-red">逆押し</span></div>
+<p class="aim">右の枠上〜上段に赤7を狙う。</p>
+<div class="row"><span class="pos">枠上赤7</span><div><b class="blue">ドンBIG 1確</b><small>中段は氷。特殊役D＋ドンBIGのレアな停止形。</small></div></div>
+<div class="row"><span class="pos">上段赤7</span><div>消灯なし → <b>ボーナス1確</b><small>消灯ありならチェリーB or ボーナス。</small></div></div>
+<div class="row"><span class="pos">中段赤7</span><div><b class="red">赤7 BIG 1確</b></div></div>
+<p class="note">中段に止まったら左に赤7を狙ってみよう。赤7BIGなのに、1枚役を優先してテンパイを蹴る。</p></div>
+<div class="card">
+<div class="card-head"><div class="card-title">真ん中からドン</div><span class="badge b-gold">中押し</span></div>
+<p class="aim">中の枠上〜上段にドンを狙う。</p>
+<div class="row"><span class="pos">上段ドン</span><div><b>ドンBIG or REG</b></div></div>
+<div class="row"><span class="pos">中段ドン</span><div>消灯なし → <b class="blue">ドンBIG 1確</b><small>消灯ありならチェリーB or ドンBIG。</small></div></div>
+<div class="row"><span class="pos">下段ドン</span><div>消灯あり → <b>ボーナス1確</b><small>2〜3コマ滑って消灯なしならチェリーAの可能性も。</small></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="card-title">いつもの左下段赤7</div><span class="badge b-red">ハサミ</span></div>
+<p class="aim">左下段に赤7が止まったら、次は右下段にドンをビタ押し。右上段に暖簾があるドンを目印に。</p>
 
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">逆押し 右リール枠上〜上段ドン</div>
-        <span class="badge b-red">1確あり</span>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out sym-don">枠上 ドン</div>
-          <div class="pos">上段 -</div>
-          <div class="pos">中段 -</div>
-          <div class="pos">下段 -</div>
-        </div>
-        <div class="desc"><strong>1リール確定！</strong><small>枠上ドン停止でチェリー否定＆ボーナス濃厚</small></div>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos sym-don">上段 ドン</div>
-          <div class="pos">中段 -</div>
-          <div class="pos">下段 -</div>
-        </div>
-        <div class="desc"><strong>消灯なし → 1リール確定</strong><small>消灯ありの場合はチェリーB</small></div>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos sym-bar">上段 BAR</div>
-          <div class="pos">中段 リプ</div>
-          <div class="pos sym-don">下段 ドン</div>
-        </div>
-        <div class="desc"><strong>消灯あり → 1リール確定</strong><small>消灯なしの場合はチェリーA</small></div>
-      </div>
-    </div>
+<p class="note">右の停止形と消灯を見比べてから、最後に中を押す。逆押しの1確法則とは分けて楽しもう。</p></div>
+</section><section class="section" id="tab-bar"><div class="section-title">通常時の消灯とフラッシュ</div>
+<div class="card">
+<div class="card-head"><div class="card-title">最後に何消灯？</div><span class="badge b-gold">第3停止後</span></div>
+<p class="aim">第1停止で消えても、まだ1消灯止まりとは限らない。</p>
+<div class="row"><span class="pos">消灯なし</span><div>リプレイを否定</div></div>
+<div class="row"><span class="pos">1消灯</span><div>ハズレ・氷を否定</div></div>
+<div class="row"><span class="pos">2消灯</span><div>風鈴・氷を否定</div></div>
+<div class="row"><span class="pos">3消灯</span><div>風鈴を否定</div></div>
+<p class="note">第2停止までに2消灯して風鈴テンパイ。ここから風鈴が揃えば、2消灯でも3消灯でも矛盾！</p></div>
+<div class="card">
+<div class="card-head"><div class="card-title">フラッシュ早見表</div><span class="badge b-blue">主な対応役</span></div>
+<p class="aim">通常時・ボーナス非成立時の目安。</p>
+<div class="row"><span class="pos">そよ風</span><div>リプレイ</div></div>
+<div class="row"><span class="pos">ねずみ花火</span><div>風鈴・チェリー</div></div>
+<div class="row"><span class="pos">ロケット</span><div>氷</div></div>
+<div class="row"><span class="pos">不発</span><div>ハズレ・氷・遅れ時のチェリーB</div></div>
+<div class="row"><span class="pos">花火</span><div>リプレイ・チェリー</div></div>
+<div class="row"><span class="pos">しだれ柳</span><div>リプレイ・氷</div></div>
+<div class="row"><span class="pos">打ち上げ系<br>三連花火</span><div>チェリーB<small>打ち上げ花火・打ち上げしだれ柳・三連花火。</small></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="card-title">たまやチャレンジ</div><span class="badge b-green">通常時</span></div>
+<p class="aim">表示された数字で、次に注目する小役が変わる。花火GAME中は別法則。</p>
+<div class="row"><span class="pos">20%</span><div>リプレイ or 風鈴</div></div>
+<div class="row"><span class="pos">33%</span><div>氷 or チェリー</div></div>
+<div class="row"><span class="pos">40%</span><div>風鈴</div></div>
+<div class="row"><span class="pos">66%</span><div>氷</div></div>
+<p class="note">たとえば66%なら氷を丁寧に狙う。取りこぼしなく氷を否定できたらボーナスに期待。</p></div>
+<div class="card">
+<div class="card-head"><div class="card-title">枠上暖簾の楽しみ方</div><span class="badge b-red">左ビタ</span></div>
+<p class="aim">左の枠上に暖簾をビタ押しして、そのまま停止すれば氷なし。</p>
+<div class="row"><span class="pos">右中段に<br>氷・暖簾</span><div><b class="blue">特殊リプレイ＋ドンBIG</b><small>ハサミ打ち限定。中を押して下段リプレイ揃いになってもOK。</small></div></div>
+<p class="note">滑って枠上に止まった場合には使えないので注意。</p></div>
+</section><section class="section" id="tab-one"><div class="section-title">ボーナスを察知したら</div>
+<div class="card">
+<div class="card-head"><div class="card-title">右からドンを狙う</div><span class="badge b-blue">1枚掛け</span></div>
+<p class="aim">右の枠上〜中段にドン。見るのは右の中段。</p>
+<div class="row"><span class="pos">ドン</span><div>左に単独ドン、中にドン<small>チェリーもフォロー。</small></div></div>
+<div class="row"><span class="pos">暖簾</span><div>左と中に暖簾<small>REGが揃わなければ次のゲームで赤7。</small></div></div>
+<div class="row"><span class="pos">リプ・風鈴</span><div>残りはフリー打ち<small>小役が揃ったらもう一度。</small></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="card-title">4号機の曲を聴く</div><span class="badge b-gold">BGM</span></div>
+<p class="aim">1枚掛けでドンまたは赤7を<b>右下がり</b>に揃える。</p>
 
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">遅れ時の別パターン（逆押し赤7 / 左中段赤7）</div>
-        <span class="badge b-gold">気分転換</span>
-      </div>
-      <ul class="rule-list">
-        <li><strong>逆押し赤7狙い</strong>：右リール上・中段に赤7（または枠上〜上段ドン）で1確目狙い。中段にリプ・氷・ボーナス絵柄系が出たら脳汁。</li>
-        <li><strong>左リール中段赤7ビタ</strong>：チェリーを蹴って赤7がそのまま止まれば激アツ。下段絵柄との絡みで赤7BIG1確や種ありチェリーを察知。</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">左リール上段 赤7ビタ押し</div>
-        <span class="badge b-gold">激アツ</span>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos">上段 -</div>
-          <div class="pos sym-7">中段 赤7</div>
-          <div class="pos">下段 -</div>
-        </div>
-        <div class="desc"><strong>1コマスベリ（激アツ）</strong><small>右リール枠上〜上段赤7狙いで、中段テンパイなら赤7BIGの2確</small></div>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos">上段 -</div>
-          <div class="pos">中段 -</div>
-          <div class="pos sym-7">下段 赤7</div>
-        </div>
-        <div class="desc"><strong>2コマスベリ</strong><small>チェリー or ボーナス</small></div>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos">上段 リプ</div>
-          <div class="pos">中段 空</div>
-          <div class="pos">下段 リプ</div>
-        </div>
-        <div class="desc"><strong>4コマスベリ（リブリ停止）</strong><small>代用チェリー or ボーナス（払い出し・リプなしで特殊役DドンBIG濃厚）</small></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">定番：遅れ左下段赤7</div>
-        <span class="badge b-blue">マイ定番</span>
-      </div>
-      <div class="desc">左下段赤7から、<strong>右下段にドン（上バー）ビタ押し</strong>でフラグ察知＆1確を楽しむ。</div>
-    </div>
-  </section>
-
-  <!-- BAR法則 -->
-  <section class="section" id="tab-bar">
-    <div class="section-title">BAR（暖簾）狙い・3連ドン・違和感</div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">枠上BAR ビタ止まりの法則</div>
-        <span class="badge b-red">赤7濃厚</span>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out sym-bar">枠上 BAR</div>
-          <div class="pos">上段 -</div>
-          <div class="pos">中段 -</div>
-          <div class="pos">下段 -</div>
-        </div>
-        <div class="desc">
-          <strong>氷の可能性が消滅</strong>
-          <small>ハサミ打ちでリプ・風鈴が斜めテンパイし、右リール中段に氷かBARが止まれば特殊リプ2確（BIG確定）</small>
-          <small>※純粋なリーチ目は赤7BIG確定</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">3連ドン狙い（騒がしい時・気分転換）</div>
-        <span class="badge b-blue">察知用</span>
-      </div>
-      <ul class="rule-list">
-        <li><strong>上段ドン停止</strong>：基本は風鈴・氷・ハズレ。右フリー打ちで小役非テンパイ（ズレ目）ならボーナス濃厚。</li>
-        <li><strong>中段ドン停止</strong>：チェリー or ボーナス濃厚。</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">消灯・フラッシュ違和感法則</div>
-        <span class="badge b-gold">矛盾</span>
-      </div>
-      <ul class="rule-list">
-        <li><strong>無演出・遅れなしでの氷ハズレ / 1消灯ハズレ</strong>：ボーナス濃厚。</li>
-        <li><strong>たまチャレ中のハズレ・リプ＋消灯</strong>：矛盾で激アツ。</li>
-        <li><strong>第1消灯＋ハズレ目</strong>：小役以上なのでBAR狙いハズレ目なら1確・2確。</li>
-        <li><strong>フラッシュ矛盾</strong>：そよ風でハズレ/リプ、花火でリプ・風鈴以外、不発で小役揃い。</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">チェリーA / B 1リール判別</div>
-        <span class="badge b-green">小役判別</span>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos sym-che">上段 チェ</div>
-          <div class="pos">中段 -</div>
-          <div class="pos">下段 -</div>
-        </div>
-        <div class="desc"><strong>チェリーA</strong><small>同時当選なら<strong>赤7BIG確定</strong>（消灯・フラッシュ矛盾は激アツ）</small></div>
-      </div>
-      <div class="reel-row">
-        <div class="reel">
-          <div class="pos out">枠上 -</div>
-          <div class="pos">上段 -</div>
-          <div class="pos">中段 -</div>
-          <div class="pos sym-che">下段 チェ</div>
-        </div>
-        <div class="desc"><strong>チェリーB確定</strong><small>左上段にBAR（またはチェリー付ドン）が押せている前提</small></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 1枚掛け -->
-  <section class="section" id="tab-one">
-    <div class="section-title">1枚掛け 最速察知・揃え方</div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">右リール ドン狙い（基本）</div>
-        <span class="badge b-blue">ドン・REG</span>
-      </div>
-      <div class="desc">
-        ドンBIGとREGを先にフォローする手順。外れたら次ゲームで赤7BIGを狙う。
-        <small>※有効ラインは「中段一直線」と「右下がり一直線」</small>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">右リール 上段〜枠上 赤7狙い</div>
-        <span class="badge b-red">分岐</span>
-      </div>
-      <ul class="rule-list">
-        <li><strong>赤7上段停止</strong>：赤7BIG濃厚（中・左で赤7狙い）。</li>
-        <li><strong>赤7中段停止</strong>：ハズレ / REG / ドンBIG（中で切り分け）。</li>
-        <li><strong>下段・枠下にズルッと滑る</strong>：ドンBIG・REG期待大。中リール中段ドンでテンパイならドンBIG。</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">中押し 中段BAR狙い</div>
-        <span class="badge b-red">赤7・REG</span>
-      </div>
-      <div class="desc">
-        「今のリーチ目、赤7っぽいな」という時に使う手順。先に赤7BIGとREGをフォローできる。
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">4号機BGM変化の小技</div>
-        <span class="badge b-gold">隠し要素</span>
-      </div>
-      <div class="desc">
-        ドンBIG成立時に<strong>右リール下段にドンをビタ押し</strong>して右下がりで揃えると4号機ハナビのBGMに変化（赤7BIGも同様）。
-      </div>
-    </div>
-  </section>
-
-  <!-- 小技・メモ -->
-  <section class="section" id="tab-tips">
-    <div class="section-title">小技・実践メモ</div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">1枚役（ブランク揃い）奪取</div>
-        <span class="badge b-green">ハサミ打ち</span>
-      </div>
-      <div class="desc">
-        左赤7狙いで<strong>枠下に赤7がスベった時（氷orボーナス）</strong>：<br>
-        ① 右リール下段あたりに赤7を狙い、氷とブランクをWテンパイ<br>
-        ② 中リール「チェ・氷・チェ」の氷を中下段に押して1枚役を奪取
-      </div>
-    </div>
-
+<p class="note">左上段 → 中リール中段 → 右下段のライン。ボーナスの種類がわかったら狙ってみよう。</p></div>
+</section><section class="section" id="tab-tips"><div class="section-title">今日の出目・気づいたこと</div>
     <div class="card">
       <div class="card-head">
         <div class="card-title">マイメモ（自動保存）</div>
         <span class="badge b-blue">端末保存</span>
       </div>
-      <textarea class="memo-box" id="memoBox" placeholder="今日の目標（例：枠上BARビタ徹底）や発見した出目・違和感などをメモ..."></textarea>
+      <textarea aria-label="マイメモ" class="memo-box" id="memoBox" placeholder="今日の目標（例：枠上BARビタ徹底）や発見した出目・違和感などをメモ..."></textarea>
       <div class="memo-status" id="memoStatus">入力すると自動で保存されます</div>
     </div>
-  </section>
+  <p>メモはこのブラウザだけに保存。URLを送っても内容は共有されません。</p>
+<details><summary>参考資料を開く</summary><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/16268">パチ7｜遅れ時の変則押し</a><a target="_blank" rel="noopener noreferrer" href="https://p-town.dmm.com/machines/3911">DMMぱちタウン｜演出と対応役</a><a target="_blank" rel="noopener noreferrer" href="https://nana-press.com/kaiseki/machine/134/3871/">なな徹｜たまやチャレンジ</a><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/18413">パチ7｜暖簾と特殊リプレイ</a><a target="_blank" rel="noopener noreferrer" href="https://hazuse.com/machine/pachislot/1S0226/genre/204/">ハズセ｜1枚掛けの手順</a><a target="_blank" rel="noopener noreferrer" href="https://nana-press.com/kaiseki/machine/134/4241/">なな徹｜BGM変化</a></details></section>
 </main>
 
 <nav>
-  <button class="active" data-tab="tab-delay">遅れ変則</button>
-  <button data-tab="tab-bar">BAR法則</button>
+  <button class="active" data-tab="tab-delay">遅れ</button>
+  <button data-tab="tab-bar">演出・暖簾</button>
   <button data-tab="tab-one">1枚掛け</button>
-  <button data-tab="tab-tips">小技・メモ</button>
+  <button data-tab="tab-tips">メモ</button>
 </nav>
 
 <script>
@@ -474,7 +298,8 @@
   try {
     memoBox.value = localStorage.getItem(STORAGE_KEY) || '';
     memoBox.addEventListener('input', () => {
-      localStorage.setItem(STORAGE_KEY, memoBox.value);
+      try { localStorage.setItem(STORAGE_KEY, memoBox.value); }
+      catch { memoStatus.textContent = '保存できません。メモをコピーしてください'; return; }
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
