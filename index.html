@@ -166,6 +166,24 @@
   summary,a{display:block;padding:11px 4px;color:#abcbff;cursor:pointer}
   summary{display:list-item}
   @media(max-width:350px){.row{font-size:15px;grid-template-columns:4em 1fr}.pos,nav button{font-size:13px}.card{padding:12px 10px}}
+
+  .strip{display:inline-grid;width:76px;vertical-align:middle;text-align:center;background:#101522;border-radius:9px;border:1px solid #445172;overflow:hidden}
+  .side{font-size:12px;line-height:22px;color:#e7edff;background:#29324b;white-space:nowrap}
+  .cell{font:bold 15px/27px system-ui;border-top:1px solid #333e56;color:#8291ad;height:28px}
+  .hit{box-shadow:inset 0 0 0 1.5px #ffc455;background:#423229}
+  .s7{font:italic 900 25px/27px Georgia;color:#ff676d;text-shadow:1px 1px #751529}
+  .sD{color:#78c0ff;font-size:17px;font-weight:900;letter-spacing:-1px}
+  .sB{font:900 16px/27px Georgia;color:white;letter-spacing:1px}
+  .sI{color:#75f7f4;font-size:19px}.sF{color:#ffce65}.sR{color:#91cfff}.sX{color:#dea3ff}
+  .sC{font-size:18px}.row:has(.strip){grid-template-columns:76px minmax(0,1fr);gap:12px}
+  .pair{display:flex;justify-content:center;gap:7px;margin:10px 0}
+  .pair .strip{width:min(30%,80px)}
+  .jumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+  .jumps button{font-size:14px;color:#dce7ff;background:#20283e;border:1px solid #384666;border-radius:10px;min-height:44px;padding:5px 1px;font-weight:600}
+  .jumps button:active{background:#455271}
+  .card{scroll-margin-top:68px}.row strong{font-size:16px}.row small{color:#c7d0e6}
+  nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{font-size:14px;padding-inline:0;white-space:nowrap}
+  @media(max-width:350px){nav button,.jumps button{font-size:13px}.row:has(.strip){gap:8px}}
 </style>
 </head>
 <body>
@@ -176,35 +194,40 @@
 </header>
 
 <main>
-<section class="section active" id="tab-delay"><div class="section-title">遅れたら、どこから押す？</div>
-<p class="aim">通常時の3枚掛け・遅れあり限定。消灯は最初に押したリールで見る。</p><div class="card">
+<section class="section active" id="tab-delay"><div class="section-title">遅れたら、どこから押す？</div><div class="jumps"><button data-go="jump0-0">右ドン</button><button data-go="jump0-1">右赤7</button><button data-go="jump0-2">中ドン</button><button data-go="jump0-3">左下段7</button><button data-go="jump0-4">左の3例</button></div>
+<p class="aim">通常時の3枚掛け・遅れあり限定。消灯は第1停止で見る。◇ はブランク、・は図柄の指定なし。</p><div class="card" id="jump0-0">
 <div class="card-head"><div class="card-title">右からドン</div><span class="badge b-blue">逆押し</span></div>
 <p class="aim">右の枠上〜上段にドンを狙う。</p>
-<div class="row"><span class="pos">枠上ドン</span><div><b class="red">赤7 BIG 1確</b><small>枠内にドンが見えないのが見どころ。</small></div></div>
-<div class="row"><span class="pos">上段ドン</span><div>消灯なし → <b>BIG 1確</b><small>消灯ありでもチェリーB or BIG。</small></div></div>
-<div class="row"><span class="pos">下段ドン</span><div>消灯あり → <b>ボーナス1確</b><small>消灯なしでもチェリーA or ボーナス。</small></div></div>
-<p class="note">上段に止まったら、次は中にもドン。上段にテンパイすればドンBIGの2確。</p></div>
-<div class="card">
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール 枠上ドン、風鈴、氷、リプ"><span class="side">右 枠上ドン</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span><span class="cell sR">リプ</span></span></span><div><strong>枠上ドン</strong><br><b class="red">赤7 BIG 1確</b><small>枠内にドンが見えないのが見どころ。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール ドン、風鈴、氷"><span class="side">右リール</span><span class="cell sD hit">ドン</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>上段ドン</strong><br>消灯なし → <b>BIG 1確</b><small>消灯ありでもチェリーB or BIG。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール BAR、リプ、ドン"><span class="side">右リール</span><span class="cell sB">BAR</span><span class="cell sR">リプ</span><span class="cell sD hit">ドン</span></span></span><div><strong>下段ドン</strong><br>消灯あり → <b>ボーナス1確</b><small>消灯なしでもチェリーA or ボーナス。</small></div></div>
+<p class="note">右上段に止まったら、次は中にもドン。上段にテンパイすればドンBIGの2確。</p><div class="pair"><span class="strip" role="img" aria-label="左リール 指定なし、指定なし、指定なし"><span class="side">左リール</span><span class="cell s-">·</span><span class="cell s-">·</span><span class="cell s-">·</span></span><span class="strip" role="img" aria-label="中リール ドン、リプ、風鈴"><span class="side">中リール</span><span class="cell sD hit">ドン</span><span class="cell sR">リプ</span><span class="cell sF">風鈴</span></span><span class="strip" role="img" aria-label="右リール ドン、風鈴、氷"><span class="side">右リール</span><span class="cell sD hit">ドン</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></div></div>
+<div class="card" id="jump0-1">
 <div class="card-head"><div class="card-title">右から赤7</div><span class="badge b-red">逆押し</span></div>
 <p class="aim">右の枠上〜上段に赤7を狙う。</p>
-<div class="row"><span class="pos">枠上赤7</span><div><b class="blue">ドンBIG 1確</b><small>中段は氷。特殊役D＋ドンBIGのレアな停止形。</small></div></div>
-<div class="row"><span class="pos">上段赤7</span><div>消灯なし → <b>ボーナス1確</b><small>消灯ありならチェリーB or ボーナス。</small></div></div>
-<div class="row"><span class="pos">中段赤7</span><div><b class="red">赤7 BIG 1確</b></div></div>
-<p class="note">中段に止まったら左に赤7を狙ってみよう。赤7BIGなのに、1枚役を優先してテンパイを蹴る。</p></div>
-<div class="card">
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール 枠上赤7、風鈴、氷、リプ"><span class="side">右 枠上赤7</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span><span class="cell sR">リプ</span></span></span><div><strong>枠上赤7</strong><br><b class="blue">ドンBIG 1確</b><small>中段は氷。特殊役D＋ドンBIGのレアな停止形。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール 赤7、風鈴、氷"><span class="side">右リール</span><span class="cell s7 hit">7</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>上段赤7</strong><br>消灯なし → <b>ボーナス1確</b><small>消灯ありならチェリーB or ボーナス。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール チェリー、赤7、風鈴"><span class="side">右リール</span><span class="cell sC">🍒</span><span class="cell s7 hit">7</span><span class="cell sF">風鈴</span></span></span><div><strong>中段赤7</strong><br><b class="red">赤7 BIG 1確</b></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール リプ、チェリー、赤7"><span class="side">右リール</span><span class="cell sR">リプ</span><span class="cell sC">🍒</span><span class="cell s7 hit">7</span></span></span><div><strong>下段赤7（ゲチェナ）</strong><small>この狙い位置からなら <b class="red">赤7 BIG 1確</b>。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール 指定なし、リプ、指定なし"><span class="side">右リール</span><span class="cell s-">·</span><span class="cell sR hit">リプ</span><span class="cell s-">·</span></span></span><div><strong>中段リプ</strong><small>チェリーA・ドンBIG・REG。消灯ありならチェリーAを否定。</small></div></div><p class="note">赤7が中段に止まったら左に赤7を狙ってみよう。赤7BIGなのに、1枚役を優先してテンパイを蹴る。</p></div>
+<div class="card" id="jump0-2">
 <div class="card-head"><div class="card-title">真ん中からドン</div><span class="badge b-gold">中押し</span></div>
 <p class="aim">中の枠上〜上段にドンを狙う。</p>
-<div class="row"><span class="pos">上段ドン</span><div><b>ドンBIG or REG</b></div></div>
-<div class="row"><span class="pos">中段ドン</span><div>消灯なし → <b class="blue">ドンBIG 1確</b><small>消灯ありならチェリーB or ドンBIG。</small></div></div>
-<div class="row"><span class="pos">下段ドン</span><div>消灯あり → <b>ボーナス1確</b><small>2〜3コマ滑って消灯なしならチェリーAの可能性も。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="中リール ドン、リプ、風鈴"><span class="side">中リール</span><span class="cell sD hit">ドン</span><span class="cell sR">リプ</span><span class="cell sF">風鈴</span></span></span><div><strong>上段ドン</strong><br><b>ドンBIG or REG</b></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="中リール ブランク、ドン、リプ"><span class="side">中リール</span><span class="cell sX">◇</span><span class="cell sD hit">ドン</span><span class="cell sR">リプ</span></span></span><div><strong>中段ドン</strong><br>消灯なし → <b class="blue">ドンBIG 1確</b><small>消灯ありならチェリーB or ドンBIG。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="中リール 風鈴、ブランク、ドン"><span class="side">中リール</span><span class="cell sF">風鈴</span><span class="cell sX">◇</span><span class="cell sD hit">ドン</span></span></span><div><strong>下段ドン</strong><br>消灯あり → <b>ボーナス1確</b><small>2〜3コマ滑って消灯なしならチェリーAの可能性も。</small></div></div>
 </div>
-<div class="card">
+<div class="card" id="jump0-3">
 <div class="card-head"><div class="card-title">いつもの左下段赤7</div><span class="badge b-red">ハサミ</span></div>
-<p class="aim">左下段に赤7が止まったら、次は右下段にドンをビタ押し。右上段に暖簾があるドンを目印に。</p>
+<p class="aim">左上段〜中段に赤7を狙って、下段に止まったら、次は右下段にドンをビタ押し。右の目標は上から暖簾・リプ・ドン。</p>
 
-<p class="note">右の停止形と消灯を見比べてから、最後に中を押す。逆押しの1確法則とは分けて楽しもう。</p></div>
-</section><section class="section" id="tab-bar"><div class="section-title">通常時の消灯とフラッシュ</div>
-<div class="card">
+<div class="pair"><span class="strip" role="img" aria-label="左リール リプ、氷、赤7"><span class="side">左リール</span><span class="cell sR">リプ</span><span class="cell sI">氷</span><span class="cell s7 hit">7</span></span><span class="strip" role="img" aria-label="中リール 指定なし、指定なし、指定なし"><span class="side">中リール</span><span class="cell s-">·</span><span class="cell s-">·</span><span class="cell s-">·</span></span><span class="strip" role="img" aria-label="右リール BAR、リプ、ドン"><span class="side">右リール</span><span class="cell sB">BAR</span><span class="cell sR">リプ</span><span class="cell sD hit">ドン</span></span></div><p class="note">右の停止形と消灯を見比べてから、最後に中を押す。逆押しの1確法則とは分けて楽しもう。</p></div>
+<div class="card" id="jump0-4"><div class="card-head"><div class="card-title">左から狙う3つの出目</div><span class="badge b-blue">遅れ限定</span></div><p class="aim">ユニメモのリーチ目コレクションに挑戦。消灯は不問。図は狙った後の停止例で、成立ボーナスの断定には使わない。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール BAR、風鈴、氷"><span class="side">左リール</span><span class="cell sB hit">BAR</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>127　暖簾を上段ビタ</strong><small>上段の暖簾が動かず止まればこの形。下段は氷。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール ドン、風鈴、氷"><span class="side">左リール</span><span class="cell sD hit">ドン</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>128　単ドンを上段ビタ</strong><small>3連ではない単独ドンを狙う。別の狙い方として、枠内ブランクから2コマ以上滑って上段単ドンならドンBIGに注目。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール 氷、赤7、風鈴"><span class="side">左リール</span><span class="cell sI">氷</span><span class="cell s7 hit">7</span><span class="cell sF">風鈴</span></span></span><div><strong>129　赤7は枠上に押す</strong><small>2コマ滑って中段赤7が目標。押すのは枠上、止まるのは中段。</small></div></div></div></section><section class="section" id="tab-normal"><div class="section-title">通常時 • 3枚掛けのハサミ打ち</div><div class="jumps"><button data-go="jump1-0">暖簾</button><button data-go="jump1-1">単ドン</button><button data-go="jump1-2">赤7</button><button data-go="jump1-3">枠上ビタ</button></div><p>左 → 右 → 中の順。◇ はブランク、・は図柄の指定なし。主な停止形を抜粋。</p><div class="card" id="jump1-0"><div class="card-head"><div class="card-title">左に暖簾</div><span class="badge b-blue">ハサミ</span></div><p class="aim">左の枠上〜上段に暖簾 → 右フリー。右の暖簾は氷の代用。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール BAR、風鈴、氷"><span class="side">左リール</span><span class="cell sB hit">BAR</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>上段暖簾</strong><small>下段・右上がりの氷テンパイなら中に氷。ハズレもある停止形。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール 風鈴、氷、リプ"><span class="side">左リール</span><span class="cell sF">風鈴</span><span class="cell sI hit">氷</span><span class="cell sR">リプ</span></span></span><div><strong>中段氷</strong><small>氷がテンパイしたら中に氷。左が枠上暖簾ビタ止まりなら下の特殊リプレイに注目。</small></div></div><div class="row"><span class="pos">チェリー</span><div><strong>上段と下段で見方が逆</strong><small>左上段チェリーなら右中段リプでA、風鈴でB。左下段チェリーならリプでB、風鈴でA。</small></div></div></div><div class="card" id="jump1-1"><div class="card-head"><div class="card-title">左に単ドン</div><span class="badge b-blue">ハサミ</span></div><p class="aim">左の枠上〜上段に単独ドン → 右フリー。氷テンパイ時は赤7を目印に中に氷。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール ドン、風鈴、氷"><span class="side">左リール</span><span class="cell sD hit">ドン</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>上段単ドン</strong><small>氷非テンパイならハズレ or ボーナス。暖簾上段との違いは風鈴がないこと。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール 風鈴、氷、リプ"><span class="side">左リール</span><span class="cell sF">風鈴</span><span class="cell sI hit">氷</span><span class="cell sR">リプ</span></span></span><div><strong>中段氷</strong><small>リプや風鈴もある形。風鈴が揃ってもこの形だけではA・Bを区別できない。</small></div></div></div><div class="card" id="jump1-2"><div class="card-head"><div class="card-title">左に赤7</div><span class="badge b-blue">ハサミ</span></div><p class="aim">左の上段〜中段に赤7を狙う。氷テンパイ時は中に氷。右の暖簾も氷として見る。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール 赤7、風鈴、リプ"><span class="side">左リール</span><span class="cell s7 hit">7</span><span class="cell sF">風鈴</span><span class="cell sR">リプ</span></span></span><div><strong>上段赤7</strong><small>残りはフリー。ハズレ・リプ・風鈴・ボーナス。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール 氷、赤7、風鈴"><span class="side">左リール</span><span class="cell sI">氷</span><span class="cell s7 hit">7</span><span class="cell sF">風鈴</span></span></span><div><strong>中段赤7</strong><small>右フリー。上段・右下がりの氷に注目。氷非テンパイなら風鈴 or ボーナス。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール リプ、氷、赤7"><span class="side">左リール</span><span class="cell sR">リプ</span><span class="cell sI">氷</span><span class="cell s7 hit">7</span></span></span><div><strong>下段赤7</strong><small>残りはフリー。ハズレ・リプ・ボーナス。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール ブランク、リプ、氷"><span class="side">左リール</span><span class="cell sX">◇</span><span class="cell sR">リプ</span><span class="cell sI hit">氷</span></span></span><div><strong>赤7枠下・下段氷</strong><small>右フリー。氷テンパイなら中に氷。非テンパイならボーナス。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール リプ、ブランク、リプ"><span class="side">左リール</span><span class="cell sR">リプ</span><span class="cell sX hit">◇</span><span class="cell sR">リプ</span></span></span><div><strong>リプ・ブランク・リプ</strong><small>中段のブランク・リプ・リプはチェリーの代用。残りはフリー。</small></div></div></div><div class="card" id="jump1-3">
+<div class="card-head"><div class="card-title">枠上暖簾の楽しみ方</div><span class="badge b-red">左ビタ</span></div>
+<p class="aim">左の枠上に暖簾をビタ押しして、そのまま停止すれば氷なし。</p>
+<div class="pair"><span class="strip" role="img" aria-label="左リール 枠上BAR、風鈴、氷、リプ"><span class="side">左 枠上BAR</span><span class="cell sF">風鈴</span><span class="cell sI hit">氷</span><span class="cell sR">リプ</span></span><span class="strip" role="img" aria-label="中リール 指定なし、指定なし、指定なし"><span class="side">中リール</span><span class="cell s-">·</span><span class="cell s-">·</span><span class="cell s-">·</span></span><span class="strip" role="img" aria-label="右リール 指定なし、氷、指定なし"><span class="side">右リール</span><span class="cell s-">·</span><span class="cell sI hit">氷</span><span class="cell s-">·</span></span></div><div class="row"><span class="pos">右中段に<br>氷・暖簾</span><div><b class="blue">特殊リプレイ＋ドンBIG</b><small>ハサミ打ち限定。中を押して下段リプレイ揃いになってもOK。</small></div></div>
+<p class="note">滑って枠上に止まった場合には使えないので注意。</p></div>
+</section><section class="section" id="tab-bar"><div class="section-title">通常時の消灯とフラッシュ</div><div class="jumps"><button data-go="jump2-0">消灯</button><button data-go="jump2-1">フラッシュ</button><button data-go="jump2-2">たまチャレ</button></div>
+<div class="card" id="jump2-0">
 <div class="card-head"><div class="card-title">最後に何消灯？</div><span class="badge b-gold">第3停止後</span></div>
 <p class="aim">第1停止で消えても、まだ1消灯止まりとは限らない。</p>
 <div class="row"><span class="pos">消灯なし</span><div>リプレイを否定</div></div>
@@ -212,7 +235,7 @@
 <div class="row"><span class="pos">2消灯</span><div>風鈴・氷を否定</div></div>
 <div class="row"><span class="pos">3消灯</span><div>風鈴を否定</div></div>
 <p class="note">第2停止までに2消灯して風鈴テンパイ。ここから風鈴が揃えば、2消灯でも3消灯でも矛盾！</p></div>
-<div class="card">
+<div class="card" id="jump2-1">
 <div class="card-head"><div class="card-title">フラッシュ早見表</div><span class="badge b-blue">主な対応役</span></div>
 <p class="aim">通常時・ボーナス非成立時の目安。</p>
 <div class="row"><span class="pos">そよ風</span><div>リプレイ</div></div>
@@ -223,7 +246,7 @@
 <div class="row"><span class="pos">しだれ柳</span><div>リプレイ・氷</div></div>
 <div class="row"><span class="pos">打ち上げ系<br>三連花火</span><div>チェリーB<small>打ち上げ花火・打ち上げしだれ柳・三連花火。</small></div></div>
 </div>
-<div class="card">
+<div class="card" id="jump2-2">
 <div class="card-head"><div class="card-title">たまやチャレンジ</div><span class="badge b-green">通常時</span></div>
 <p class="aim">表示された数字で、次に注目する小役が変わる。花火GAME中は別法則。</p>
 <div class="row"><span class="pos">20%</span><div>リプレイ or 風鈴</div></div>
@@ -231,25 +254,20 @@
 <div class="row"><span class="pos">40%</span><div>風鈴</div></div>
 <div class="row"><span class="pos">66%</span><div>氷</div></div>
 <p class="note">たとえば66%なら氷を丁寧に狙う。取りこぼしなく氷を否定できたらボーナスに期待。</p></div>
-<div class="card">
-<div class="card-head"><div class="card-title">枠上暖簾の楽しみ方</div><span class="badge b-red">左ビタ</span></div>
-<p class="aim">左の枠上に暖簾をビタ押しして、そのまま停止すれば氷なし。</p>
-<div class="row"><span class="pos">右中段に<br>氷・暖簾</span><div><b class="blue">特殊リプレイ＋ドンBIG</b><small>ハサミ打ち限定。中を押して下段リプレイ揃いになってもOK。</small></div></div>
-<p class="note">滑って枠上に止まった場合には使えないので注意。</p></div>
-</section><section class="section" id="tab-one"><div class="section-title">ボーナスを察知したら</div>
-<div class="card">
+</section><section class="section" id="tab-one"><div class="section-title">ボーナスを察知したら</div><div class="jumps"><button data-go="jump3-0">右ドン</button><button data-go="jump3-1">中暖簾</button><button data-go="jump3-2">BGM</button><button data-go="jump3-3">BIG・REG</button><button data-go="jump3-4">RT</button></div>
+<div class="card" id="jump3-0">
 <div class="card-head"><div class="card-title">右からドンを狙う</div><span class="badge b-blue">1枚掛け</span></div>
 <p class="aim">右の枠上〜中段にドン。見るのは右の中段。</p>
-<div class="row"><span class="pos">ドン</span><div>左に単独ドン、中にドン<small>チェリーもフォロー。</small></div></div>
-<div class="row"><span class="pos">暖簾</span><div>左と中に暖簾<small>REGが揃わなければ次のゲームで赤7。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール 指定なし、ドン、指定なし"><span class="side">右リール</span><span class="cell s-">·</span><span class="cell sD hit">ドン</span><span class="cell s-">·</span></span></span><div>左に単独ドン、中にドン<small>チェリーもフォロー。</small></div></div>
+<div class="row"><span class="pos"><span class="strip" role="img" aria-label="右リール 指定なし、BAR、指定なし"><span class="side">右リール</span><span class="cell s-">·</span><span class="cell sB hit">BAR</span><span class="cell s-">·</span></span></span><div>左と中に暖簾<small>REGが揃わなければ次のゲームで赤7。</small></div></div>
 <div class="row"><span class="pos">リプ・風鈴</span><div>残りはフリー打ち<small>小役が揃ったらもう一度。</small></div></div>
 </div>
-<div class="card">
+<div class="card" id="jump3-1"><div class="card-head"><div class="card-title">中から暖簾を狙う</div><span class="badge b-blue">1枚掛け</span></div><p class="aim">中の上段〜中段に暖簾。中段に止まった図柄で次を選ぶ。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="中リール 指定なし、赤7、指定なし"><span class="side">中リール</span><span class="cell s-">·</span><span class="cell s7 hit">7</span><span class="cell s-">·</span></span></span><div><strong>中段赤7</strong><small>左・右にも赤7を狙う。</small></div></div><div class="row"><span class="pos"><span class="strip" role="img" aria-label="中リール 指定なし、BAR、指定なし"><span class="side">中リール</span><span class="cell s-">·</span><span class="cell sB hit">BAR</span><span class="cell s-">·</span></span></span><div><strong>中段暖簾</strong><small>左・右に暖簾。REGが揃わなければ次ゲームにドン。</small></div></div><div class="row"><span class="pos">リプ・風鈴</span><div><strong>残りはフリー</strong><small>小役が揃えば同じ手順をもう一度。中段リプからリプレイが外れたら次はドン。</small></div></div></div><div class="card" id="jump3-2">
 <div class="card-head"><div class="card-title">4号機の曲を聴く</div><span class="badge b-gold">BGM</span></div>
 <p class="aim">1枚掛けでドンまたは赤7を<b>右下がり</b>に揃える。</p>
 
 <p class="note">左上段 → 中リール中段 → 右下段のライン。ボーナスの種類がわかったら狙ってみよう。</p></div>
-</section><section class="section" id="tab-tips"><div class="section-title">今日の出目・気づいたこと</div>
+<div class="card" id="jump3-3"><div class="card-head"><div class="card-title">BIG・REG中の押し方</div><span class="badge b-blue">ボーナス中</span></div><p class="aim">ここからは1枚掛けの入賞手順とは別。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール 氷、赤7、風鈴"><span class="side">左リール</span><span class="cell sI">氷</span><span class="cell s7 hit">7</span><span class="cell sF">風鈴</span></span></span><div><strong>BIG｜一度だけ9枚</strong><small>左中段に赤7をビタ押し。9枚獲得後は逆押しフリー。</small></div></div><div class="row"><span class="pos">REG<br>中押し</span><div><strong>通常音｜氷を揃える</strong><small>中の上〜中段に氷。中段氷なら左・右も上〜中段に氷を狙う。右は暖簾でもOK。</small></div></div><div class="row"><span class="pos">REG<br>逆押し</span><div><strong>通常音｜簡単な手順</strong><small>右・中をフリー打ち。下段風鈴テンパイから左に3連ドンを狙う。15枚の獲得率は約75%。</small></div></div><div class="row"><span class="pos">REG<br>予告音</span><div><strong>パネル点滅時は左から</strong><small>左上〜中段に暖簾。上段暖簾なら右フリー。右上段に氷なら中にも氷、それ以外はフリー。</small></div></div></div><div class="card" id="jump3-4"><div class="card-head"><div class="card-title">花火チャレンジ</div><span class="badge b-blue">RT</span></div><p class="aim">押し順ナビが出たら方向を確認。</p><div class="row"><span class="pos"><span class="strip" role="img" aria-label="左リール BAR、風鈴、氷"><span class="side">左リール</span><span class="cell sB hit">BAR</span><span class="cell sF">風鈴</span><span class="cell sI">氷</span></span></span><div><strong>逆押しナビ｜残り8G以上</strong><small>右・中フリー → 左の枠上〜上段に暖簾を狙う。上段暖簾でハズシ成功。</small></div></div><div class="row"><span class="pos">順押し</span><div><strong>順押しナビ｜残り7G以下</strong><small>押し順ナビに従ってJAC IN。</small></div></div></div></section><section class="section" id="tab-tips"><div class="section-title">今日の出目・気づいたこと</div>
     <div class="card">
       <div class="card-head">
         <div class="card-title">マイメモ（自動保存）</div>
@@ -259,17 +277,20 @@
       <div class="memo-status" id="memoStatus">入力すると自動で保存されます</div>
     </div>
   <p>メモはこのブラウザだけに保存。URLを送っても内容は共有されません。</p>
-<details><summary>参考資料を開く</summary><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/16268">パチ7｜遅れ時の変則押し</a><a target="_blank" rel="noopener noreferrer" href="https://p-town.dmm.com/machines/3911">DMMぱちタウン｜演出と対応役</a><a target="_blank" rel="noopener noreferrer" href="https://nana-press.com/kaiseki/machine/134/3871/">なな徹｜たまやチャレンジ</a><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/18413">パチ7｜暖簾と特殊リプレイ</a><a target="_blank" rel="noopener noreferrer" href="https://hazuse.com/machine/pachislot/1S0226/genre/204/">ハズセ｜1枚掛けの手順</a><a target="_blank" rel="noopener noreferrer" href="https://nana-press.com/kaiseki/machine/134/4241/">なな徹｜BGM変化</a></details></section>
+<details><summary>参考資料を開く</summary><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/16268">パチ7｜遅れ時の変則押し</a><a target="_blank" rel="noopener noreferrer" href="https://p-town.dmm.com/machines/3911">DMMぱちタウン｜演出と対応役</a><a target="_blank" rel="noopener noreferrer" href="https://nana-press.com/kaiseki/machine/134/3871/">なな徹｜たまやチャレンジ</a><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/18413">パチ7｜暖簾と特殊リプレイ</a><a target="_blank" rel="noopener noreferrer" href="https://hazuse.com/machine/pachislot/1S0226/genre/204/">ハズセ｜1枚掛けの手順</a><a target="_blank" rel="noopener noreferrer" href="https://nana-press.com/kaiseki/machine/134/4241/">なな徹｜BGM変化</a><a target="_blank" rel="noopener noreferrer" href="https://pachiseven.jp/articles/detail/18426">パチ7｜遅れの出目 No.127〜129</a><a target="_blank" rel="noopener noreferrer" href="https://p.hisshobon.jp/machine/3661/1/83350">必勝本｜暖簾狙いとチェリー</a></details></section>
 </main>
 
 <nav>
   <button class="active" data-tab="tab-delay">遅れ</button>
-  <button data-tab="tab-bar">演出・暖簾</button>
-  <button data-tab="tab-one">1枚掛け</button>
+  <button data-tab="tab-normal">通常時</button><button data-tab="tab-bar">演出</button>
+  <button data-tab="tab-one">揃え・RT</button>
   <button data-tab="tab-tips">メモ</button>
 </nav>
 
 <script>
+  document.querySelectorAll('[data-go]').forEach(button => {
+    button.addEventListener('click', () => document.getElementById(button.dataset.go).scrollIntoView({block:'start'}));
+  });
   const navButtons = document.querySelectorAll('nav button');
   const sections = document.querySelectorAll('.section');
   const toggleAllBtn = document.getElementById('toggleAllBtn');
